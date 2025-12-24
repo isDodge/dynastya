@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DYNASTY - Путь к миллионам</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #000000;
+            --secondary-dark: #0a0a0a;
+            --accent: #FFFFFF;
+            --accent-hover: #e6e6e6;
+            --light: #FFFFFF;
+            --gray: #888888;
+            --border: #222222;
+            --glow: 0 0 30px rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Современный фон с градиентами */
+        .modern-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.02) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.01) 0%, transparent 50%),
+                linear-gradient(45deg, #000000 0%, #0a0a0a 100%);
+        }
+        
+        /* Сетка на фоне */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Header */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 8px 16px;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .logo:hover {
+            border-color: var(--light);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 8px 0;
+            position: relative;
+            opacity: 0.9;
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--light);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 2px solid var(--light);
+            color: var(--light);
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 220px 0 120px; /* Увеличено верхнее паддинг */
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            min-height: 100vh; /* Добавлено для центрирования */
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .hero-text h1 {
+            font-size: 120px; /* Увеличен размер шрифта */
+            margin-bottom: 32px;
+            color: var(--light);
+            letter-spacing: -2px; /* Увеличено расстояние между буквами */
+            line-height: 1;
+            animation: fadeInUp 0.8s ease-out forwards;
+            text-transform: uppercase;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-text p {
+            font-size: 20px;
+            margin-bottom: 48px;
+            color: var(--gray);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s 0.2s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .hero-highlight {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 32px;
+            margin: 48px auto;
+            max-width: 800px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s 0.4s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .hero-highlight p {
+            color: var(--light);
+            font-weight: 600;
+            margin: 0;
+            font-size: 22px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 56px;
+            animation: fadeInUp 0.8s 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 40px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--light);
+            color: var(--primary-dark);
+            border: 2px solid var(--light);
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--light);
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--light);
+            border: 2px solid var(--light);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 64px;
+            margin-top: 96px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            position: relative;
+            padding: 24px;
+        }
+        
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        
+        .stat-item:hover::before {
+            border-color: var(--light);
+        }
+        
+        .stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--light);
+            line-height: 1;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Sections */
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            margin-bottom: 80px;
+            text-align: center;
+        }
+        
+        .section-title h2 {
+            font-size: 48px;
+            margin-bottom: 24px;
+            color: var(--light);
+            letter-spacing: -0.5px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--light);
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 32px auto 0;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+        
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .category-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 40px 32px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+        }
+        
+        .category-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+            box-shadow: var(--glow);
+        }
+        
+        .category-icon {
+            width: 64px;
+            height: 64px;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            font-size: 24px;
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            border-radius: var(--radius-sm);
+        }
+        
+        .category-card:hover .category-icon {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--light);
+            transform: rotate(10deg);
+        }
+        
+        .category-card h3 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--light);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .category-card h3 span {
+            font-size: 13px;
+            color: var(--light);
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        
+        .topics-list {
+            list-style-type: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .topics-list li {
+            margin-bottom: 16px;
+            padding-left: 28px;
+            position: relative;
+            color: var(--gray);
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        
+        .topics-list li:hover {
+            color: var(--light);
+            transform: translateX(4px);
+        }
+        
+        .topics-list li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--light);
+            font-weight: bold;
+            transition: var(--transition);
+            opacity: 0.7;
+        }
+        
+        /* Pricing */
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 48px 32px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+        }
+        
+        .pricing-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+            box-shadow: var(--glow);
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--light);
+            transform: translateY(-8px);
+        }
+        
+        .pricing-card.featured::before {
+            content: 'РЕКОМЕНДУЕМ';
+            position: absolute;
+            top: 30px;
+            right: -40px;
+            background: var(--light);
+            color: var(--primary-dark);
+            padding: 8px 36px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            transform: rotate(45deg);
+        }
+        
+        .pricing-header {
+            margin-bottom: 40px;
+        }
+        
+        .pricing-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--light);
+            letter-spacing: 1px;
+        }
+        
+        .price {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--light);
+            position: relative;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .price span {
+            font-size: 18px;
+            color: var(--gray);
+            position: relative;
+            margin-left: 4px;
+        }
+        
+        .pricing-features {
+            list-style-type: none;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 16px;
+            padding-left: 32px;
+            position: relative;
+            color: var(--gray);
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        
+        .pricing-features li:hover {
+            color: var(--light);
+        }
+        
+        .pricing-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--light);
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        /* Consultation */
+        .consultation-container {
+            display: block;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .consultation-content {
+            position: relative;
+            padding: 56px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+        
+        .consultation-content h3 {
+            font-size: 28px;
+            margin-bottom: 36px;
+            color: var(--light);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .consultation-list {
+            list-style-type: none;
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .consultation-list li {
+            margin-bottom: 28px;
+            padding-left: 48px;
+            position: relative;
+        }
+        
+        .consultation-list li i {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            border-radius: var(--radius-sm);
+        }
+        
+        .consultation-list li:hover i {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--light);
+        }
+        
+        .consultation-list strong {
+            color: var(--light);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 17px;
+        }
+        
+        .consultation-button {
+            text-align: center;
+            margin-top: 56px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Referral System */
+        .referral-container {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 56px;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+        }
+        
+        .referral-container h3 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--light);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .referral-steps {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            transition: var(--transition);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+        }
+        
+        .step:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        
+        .step-number {
+            background-color: var(--light);
+            color: var(--primary-dark);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 20px;
+            transition: var(--transition);
+            border-radius: 50%;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .step:hover .step-number {
+            transform: scale(1.1);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 140px 0;
+            position: relative;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .cta-section h2 {
+            font-size: 52px;
+            margin-bottom: 36px;
+            color: var(--light);
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-section p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 48px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+        
+        .cta-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 4px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+        }
+        
+        .cta-link:hover {
+            opacity: 0.8;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 48px;
+            margin-bottom: 56px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--light);
+            margin-bottom: 24px;
+            display: block;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .footer-logo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 48px;
+            height: 3px;
+            background: var(--light);
+        }
+        
+        .footer-description {
+            color: var(--gray);
+            margin-bottom: 32px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-links a {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+            transform: translateY(-4px);
+        }
+        
+        .footer-links h4 {
+            font-size: 18px;
+            margin-bottom: 24px;
+            color: var(--light);
+            letter-spacing: 1.5px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 32px;
+            height: 2px;
+            background: var(--light);
+        }
+        
+        .footer-links ul {
+            list-style-type: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 14px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light);
+            transform: translateX(4px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray);
+            font-size: 13px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Анимации при скролле */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Прогресс бар */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--light);
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-text h1 {
+                font-size: 100px; /* Уменьшено для адаптива */
+            }
+            
+            .section-title h2 {
+                font-size: 42px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-text h1 {
+                font-size: 80px; /* Уменьшено для адаптива */
+            }
+            
+            .section-title h2 {
+                font-size: 36px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+            
+            .pricing-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 28px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 180px 0 100px; /* Увеличен верхний паддинг для мобилок */
+            }
+            
+            .hero-text h1 {
+                font-size: 60px; /* Уменьшено для мобилок */
+            }
+            
+            .hero-text p {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .section-title p {
+                font-size: 16px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .consultation-content {
+                padding: 40px 24px;
+            }
+            
+            .consultation-content h3 {
+                font-size: 24px;
+            }
+            
+            .cta-section h2 {
+                font-size: 36px;
+            }
+            
+            .cta-section p {
+                font-size: 18px;
+            }
+            
+            .hero-stats {
+                gap: 40px;
+            }
+            
+            .stat-value {
+                font-size: 40px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 48px; /* Уменьшено для очень маленьких экранов */
+            }
+            
+            .hero {
+                padding: 160px 0 80px; /* Увеличен верхний паддинг */
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                padding: 18px 24px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 32px;
+            }
+            
+            .referral-container {
+                padding: 40px 24px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-logo::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-links h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Современный фон -->
+    <div class="modern-bg"></div>
+    <div class="grid-overlay"></div>
+    
+    <!-- Прогресс бар -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <a href="#hero" class="logo">DYNASTY</a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-links" id="navLinks">
+                    <a href="#hero">О канале</a>
+                    <a href="#about">Разделы</a>
+                    <a href="#pricing">Тарифы</a>
+                    <a href="#consultation">Консультация</a>
+                    <a href="https://t.me/reviewsdynasty" target="_blank">Отзывы</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>DYNASTY</h1>
+                    <p>Закрытый канал с концентратом знаний о медиа, продажах, личном бренде и майндсете, который стабильно приносит $4,500 каждый месяц. Теперь и для тебя.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="#pricing" class="btn btn-primary">Вступить в DYNASTY</a>
+                        <a href="#consultation" class="btn btn-secondary">Заказать консультацию</a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">18</div>
+                            <div class="stat-label">Первый миллион в лет</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">100к+</div>
+                            <div class="stat-label">Первые деньги в монтаже</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">4.5k$</div>
+                            <div class="stat-label">Доход в месяц</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>ЧТО ТЕБЯ ЖДЁТ В DYNASTY?</h2>
+                <p>Ты получишь выжимку самых коротких путей к доходам в 100к, 300к, 500к и даже к 1 000 000₽+ в месяц. Неважно, в какой ты нише и с чего начинаешь — система работает безотказно.</p>
+            </div>
+
+            <div class="categories-grid">
+                <!-- Личная жизнь -->
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>🥶 ЛИЧНАЯ ЖИЗНЬ <span>7 тем</span></h3>
+                    <ul class="topics-list">
+                        <li>Как справиться с выгоранием моментально</li>
+                        <li>Дисциплина - твой путь к успеху</li>
+                        <li>Как учиться быстрее всех</li>
+                        <li>Убей в себе неуверенность</li>
+                        <li>Выгорание, апатия, кризисы - как справиться?</li>
+                    </ul>
+                </div>
+                
+                <!-- Деньги -->
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>💸 ВСЁ О ДЕНЬГАХ <span>8 тем</span></h3>
+                    <ul class="topics-list">
+                        <li>Как найти то, чем хотел заниматься всегда</li>
+                        <li>Твой первый клиент уже сегодня</li>
+                        <li>Как продать свой продукт любому заказчику</li>
+                        <li>Как бороться с конкуренцией в своей сфере</li>
+                        <li>Дизайн, монтаж, копирайтинг - полный разбор</li>
+                    </ul>
+                </div>
+                
+                <!-- Монтаж -->
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>😭 МОНТАЖ <span>6 тем</span></h3>
+                    <ul class="topics-list">
+                        <li>Всё о монтаже. Преимущества, недостатки</li>
+                        <li>Как научиться монтировать с нуля?</li>
+                        <li>Материалы по монтажу, которыми пользовался я</li>
+                        <li>Почему твой монтаж не цепляет?</li>
+                        <li>Полный гайд на первые 100к в монтаже</li>
+                    </ul>
+                </div>
+                
+                <!-- Продюсирование -->
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>😯 ПРОДЮСИРОВАНИЕ <span>10 тем</span></h3>
+                    <ul class="topics-list">
+                        <li>Всё о продюсировании. Почему это лишь для единиц?</li>
+                        <li>Как закрыть своего первого заказчика на 100К+</li>
+                        <li>Как спродюсировать блогера</li>
+                        <li>Умножение дохода блогера</li>
+                        <li>Всё о сарафанном радио</li>
+                    </ul>
+                </div>
+                
+                <!-- Медийность -->
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>🤩 МЕДИЙНОСТЬ <span>6 тем</span></h3>
+                    <ul class="topics-list">
+                        <li>Как запустить Ютуб, Тик Ток, Инстаграмм</li>
+                        <li>Как создавать лучшие сценарии?</li>
+                        <li>Как правильно монетизировать свои соц. сети?</li>
+                        <li>Перегон трафика на Telegram</li>
+                        <li>Как создать личный бренд? От идеи до реализации</li>
+                    </ul>
+                </div>
+                
+                <!-- Программирование -->
+                <div class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>🤩 ПРОГРАММИРОВАНИЕ <span>7 тем</span></h3>
+                    <ul class="topics-list">
+                        <li>Вайб-кодинг - как зарабатывать с помощью ИИ от 100К</li>
+                        <li>Установка всех нужных программ для кодинга</li>
+                        <li>Промпты для DeepSeek и ChatGPT для кодинга</li>
+                        <li>Как исправить ошибки и получить желаемый результат</li>
+                        <li>Полный гайд как выйти на 100К с нуля</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>ВЫБЕРИ СВОЙ ПУТЬ К МИЛЛИОНАМ</h2>
+                <p>Начни действовать прямо сейчас. Каждый день промедления стоит тебе денег</p>
+            </div>
+            
+            <div class="pricing-container">
+                <!-- DYNASTY Only -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">DYNASTY</h3>
+                        <div class="price">7 990 <span>₽</span></div>
+                    </div>
+                    
+                    <ul class="pricing-features">
+                        <li>Полный доступ к закрытому каналу</li>
+                        <li>Все 6 разделов с концентратом знаний</li>
+                        <li>Материалы по монтажу от Skyerwhy</li>
+                        <li>Заработок на реферальной системе</li>
+                        <li>Пошаговые гайды к твоим первым 100к</li>
+                    </ul>
+                    
+                    <a href="https://t.me/m/WQPYenQBNDYy" target="_blank" class="btn btn-secondary">Вступить <br>в наш телеграмм</a>
+                </div>
+                
+                <!-- DYNASTY + Consultation -->
+                <div class="pricing-card featured fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">ПАКЕТ "ВСЁ ВКЛЮЧЕНО"</h3>
+                        <div class="price">15 990 <span>₽</span></div>
+                    </div>
+                    
+                    <ul class="pricing-features">
+                        <li>Всё из тарифа DYNASTY</li>
+                        <li>Личная консультация от Skyerwhy</li>
+                        <li>Разбор твоей ситуации</li>
+                        <li>Самый короткий путь к первому миллиону</li>
+                        <li>Наставничество на пути к первой сотке</li>
+                        <li>Запись разбора и пошаговый план</li>
+                    </ul>
+                    
+                    <a href="https://t.me/m/XNhu-T5YZjdi" target="_blank" class="btn btn-primary">Заказать пакет</a>
+                </div>
+                
+                <!-- Consultation Only -->
+                <div class="pricing-card fade-in">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">КОНСУЛЬТАЦИЯ</h3>
+                        <div class="price">10 990 <span>₽</span></div>
+                    </div>
+                    
+                    <ul class="pricing-features">
+                        <li>Личная консультация от Skyerwhy</li>
+                        <li>Разбор твоей ситуации по от А до Я</li>
+                        <li>Точка, куда бить, чтобы пошли деньги</li>
+                        <li>Самый короткий путь к первому миллиону</li>
+                        <li>Наставничество на протяжении всего пути</li>
+                    </ul>
+                    
+                    <a href="https://t.me/skyerwhyy" target="_blank" class="btn btn-secondary">Заказать консультацию</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Section -->
+    <section id="consultation">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>ЛИЧНАЯ КОНСУЛЬТАЦИЯ ОТ SKYERWHY</h2>
+                <p>Индивидуальный разбор и план действий для быстрого результата</p>
+            </div>
+            
+            <div class="consultation-container">
+                <div class="consultation-content fade-in">
+                    <h3>КТО ПОЛУЧИТ РЕАЛЬНЫЙ РЕЗУЛЬТАТ ПОСЛЕ КОНСУЛЬТАЦИИ?</h3>
+                    
+                    <ul class="consultation-list">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <strong>Все, кто хочет зарабатывать по-крупному</strong> в медиа, соцсетях, продажах, инфобизнесе и личном бренде.
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <strong>Если ты в начале пути</strong> и не знаешь что делать и как начать.
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <strong>Заинтересованные личности</strong>, которые хотят не просто ждать, но делать.
+                        </li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 60px;">ЧТО ТЫ ПОЛУЧИШЬ ПОСЛЕ КОНСУЛЬТАЦИИ?</h3>
+                    
+                    <ul class="consultation-list">
+                        <li>
+                            <i class="fas fa-map"></i>
+                            <strong>Готовый пошаговый план в голове.</strong> Полное понимание, что делать прямо СЕЙЧАС.
+                        </li>
+                        <li>
+                            <i class="fas fa-video"></i>
+                            <strong>Запись нашего разбора</strong> для повторения ключевых моментов.
+                        </li>
+                        <li>
+                            <i class="fas fa-hands-helping"></i>
+                            <strong>Наставничество на протяжении всего пути</strong> к твоей первой сотке. Сможешь писать в любой момент и просить помощи.
+                        </li>
+                    </ul>
+                    
+                    <div class="consultation-button">
+                        <a href="https://t.me/skyerwhyy" target="_blank" class="btn btn-primary">Заказать консультацию</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Referral System -->
+    <section id="referral">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>🍴 РЕФЕРАЛЬНАЯ СИСТЕМА В DYNASTY</h2>
+                <p>Зарабатывай, просто рекомендуя канал</p>
+            </div>
+            
+            <div class="referral-container fade-in">
+                <h3>За каждого человека, которого ты приведёшь - получаешь 2500 к себе в карман</h3>
+                
+                <div class="referral-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>Твой реферал пишет мне о покупке и говорит о тебе, написав твой юзернейм</div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>Он оплачивает, ты кидаешь реквизиты</div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div><strong>Оплата моментально к тебе на карту.</strong> Уникальная возможность поднять первые деньги уже здесь и сейчас.</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px; text-align: center;">
+                    <p style="color: var(--light); font-size: 18px;">За подробностями в лс: <a href="https://t.me/skyerwhyy" target="_blank" class="cta-link">@skyerwhyy</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="fade-in">ТЫ УЖЕ ПОТЕРЯЛ ГОДЫ ЖИЗНИ. Я ЗДЕСЬ, ЧТОБЫ ЭТО ИСПРАВИТЬ</h2>
+            <p class="fade-in">Я выстроил всё так, чтобы ты получил мгновенный результат и начал делать ТОЛЬКО ТО, что приближает к деньгам быстрее всего. Мне важны твои победы, и я сделаю всё, чтобы ты "стрельнул" в кратчайший срок.</p>
+            
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary fade-in">Начать зарабатывать сегодня</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <a href="#hero" class="footer-logo">DYNASTY</a>
+                    <p class="footer-description">Закрытый канал с концентратом знаний о медиа, продажах, личном бренде и майндсете. Твой путь к миллионам начинается здесь.</p>
+                    <div class="social-links">
+                        <a href="https://t.me/m/WQPYenQBNDYy" target="_blank"><i class="fab fa-telegram"></i></a>
+                        <a href="https://t.me/skyerwhyy" target="_blank"><i class="fas fa-user-tie"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Разделы</h4>
+                    <ul>
+                        <li><a href="#categories">Личная жизнь</a></li>
+                        <li><a href="#categories">Всё о деньгах</a></li>
+                        <li><a href="#categories">Монтаж</a></li>
+                        <li><a href="#categories">Продюсирование</a></li>
+                        <li><a href="#categories">Медийность</a></li>
+                        <li><a href="#categories">Программирование</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="https://t.me/skyerwhyy" target="_blank">Telegram: @skyerwhyy</a></li>
+                        <li><a href="https://t.me/m/WQPYenQBNDYy" target="_blank">Вступить в DYNASTY</a></li>
+                        <li><a href="https://t.me/m/XNhu-T5YZjdi" target="_blank">Заказать консультацию</a></li>
+                        <li><a href="https://t.me/reviewsdynasty" target="_blank">Отзывы участников</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 DYNASTY. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Управление хедером при скролле
+        let lastScrollTop = 0;
+        const header = document.getElementById('mainHeader');
+        
+        function handleScroll() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Прогресс бар
+            const winHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const progress = (scrollTop / (docHeight - winHeight)) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Анимация элементов
+            checkScroll();
+            
+            lastScrollTop = scrollTop;
+        }
+        
+        // Анимация появления элементов
+        function checkScroll() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-bars"></i>';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'rgba(0, 0, 0, 0.98)';
+                navLinks.style.padding = '30px 20px';
+                navLinks.style.gap = '25px';
+                navLinks.style.borderTop = '1px solid rgba(255, 255, 255, 0.1)';
+                navLinks.style.backdropFilter = 'blur(10px)';
+                this.innerHTML = '<i class="fas fa-times"></i>';
+            }
+        });
+        
+        // Smooth scrolling для внутренних ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#' || targetId.includes('t.me')) return;
+                
+                e.preventDefault();
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Закрываем мобильное меню если открыто
+                    const navLinks = document.getElementById('navLinks');
+                    if (window.innerWidth <= 768 && navLinks.style.display === 'flex') {
+                        navLinks.style.display = 'none';
+                        document.getElementById('mobileMenuBtn').innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+        
+        // Telegram links - открываем в новой вкладке
+        document.querySelectorAll('a[href*="t.me"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.getAttribute('href').startsWith('#')) {
+                    window.open(this.href, '_blank');
+                }
+            });
+        });
+        
+        // Инициализация при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            checkScroll();
+        });
+        
+        // Добавляем слушатель скролла
+        window.addEventListener('scroll', handleScroll, { passive: true });
+    </script>
+</body>
+</html>
